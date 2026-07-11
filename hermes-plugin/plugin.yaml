@@ -1,0 +1,5 @@
+name: qwen3-tts
+version: 0.1.0
+description: Local Qwen3-TTS voice-cloning provider for Hermes Agent.
+author: skelci
+kind: backend
