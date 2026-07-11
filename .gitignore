@@ -1,0 +1,26 @@
+# Local Python environments and caches
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Downloaded model weights and local runtime caches
+models/
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# Generated audio and benchmark artifacts
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.log
+
+# Local configuration and editor files
+.env
+.venv*
+.idea/
+.vscode/
+
