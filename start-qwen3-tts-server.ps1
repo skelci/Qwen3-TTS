@@ -11,7 +11,7 @@ if (-not (Test-Path $python)) {
 }
 
 Set-Location $root
-$env:QWEN_TTS_HOST = '127.0.0.1'
+$env:QWEN_TTS_HOST = '0.0.0.0'
 $env:QWEN_TTS_PORT = $Port
 $env:PYTHONUNBUFFERED = '1'
 & $python (Join-Path $root 'tts_server.py')

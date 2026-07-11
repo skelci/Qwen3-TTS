@@ -39,7 +39,7 @@ python .\tts_service.py
 
 ## Hermes local API
 
-The repository includes a loopback-only HTTP service for Hermes Agent. It loads
+The repository includes an HTTP service for Hermes Agent. It loads
 the model and fixed `voice_reference.wav` once, then accepts completed speech
 requests from the local machine. From PowerShell, start it with:
 
@@ -53,10 +53,13 @@ Wait for `Qwen3-TTS API ready`, then verify it from WSL:
 curl http://127.0.0.1:8090/health
 ```
 
-The API exposes `POST /v1/audio/speech` with JSON such as
+The API binds to `0.0.0.0` by default so WSL and LAN clients can reach it. It
+exposes `POST /v1/audio/speech` with JSON such as
 `{"text":"Hello", "language":"English"}` and returns `audio/wav`. It binds
-only to `127.0.0.1`, accepts one GPU generation at a time, and has no network
-authentication because it is not exposed to the LAN.
+on the configured host, accepts one GPU generation at a time, and has no
+authentication. Anyone able to reach the port can submit speech requests and
+consume GPU time; restrict inbound access with Windows Firewall if that is not
+acceptable. Set `QWEN_TTS_HOST=127.0.0.1` before launching to make it local-only.
 
 ### Install the Hermes plugin
 

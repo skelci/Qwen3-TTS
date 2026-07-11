@@ -98,9 +98,7 @@ def create_server(engine: Any, host: str = "127.0.0.1", port: int = 8090, max_te
 def main() -> None:
     from qwen3_tts_engine import VoiceCloneEngine
 
-    host = os.getenv("QWEN_TTS_HOST", "127.0.0.1")
-    if host not in {"127.0.0.1", "localhost", "::1"}:
-        raise ValueError("QWEN_TTS_HOST must be a loopback address")
+    host = os.getenv("QWEN_TTS_HOST", "0.0.0.0")
     port = int(os.getenv("QWEN_TTS_PORT", "8090"))
     limit = int(os.getenv("QWEN_TTS_MAX_TEXT_CHARS", str(DEFAULT_MAX_TEXT_CHARS)))
     engine = VoiceCloneEngine()
